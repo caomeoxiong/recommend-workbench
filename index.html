@@ -61,12 +61,12 @@
         .feedback.success { display: block; background: #d4edda; color: #155724; }
         .feedback.error { display: block; background: #f8d7da; color: #721c24; }
         
-        .matrix-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 0.85rem; text-align: center; }
+        .matrix-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 0.82rem; text-align: center; }
         .matrix-table th, .matrix-table td { border: 1px solid #ddd; padding: 8px 4px; }
         .matrix-table th { background: #f2f2f2; }
         .highlight { color: #dc3545; font-weight: bold; }
         
-        .calc-step { background: #f8f9fa; border-left: 4px solid var(--secondary-color); padding: 10px; margin-bottom: 10px; font-size: 0.85rem; display: none; }
+        .calc-step { background: #f8f9fa; border-left: 4px solid var(--secondary-color); padding: 10px; margin-bottom: 10px; font-size: 0.85rem; display: none; line-height: 1.7; }
         .calc-step.show { display: block; }
         
         .word-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; padding: 10px; background: #fafafa; border-radius: 8px; min-height: 100px; align-content: flex-start; }
@@ -176,40 +176,75 @@
     <!-- 模块2：实战演练（作业1） -->
     <div class="section" id="section-2">
         <div class="card">
-            <h2>作业1：评分预测</h2>
-            <p style="font-size: 0.85rem; margin-bottom: 10px; color: #666;">已知用户对物品的评分矩阵（? 为待预测评分）：</p>
+            <h2>作业1：乡村内容评分预测</h2>
+            <p style="font-size: 0.85rem; margin-bottom: 10px; color: #666;">4位用户对5个乡村内容的评分（0–4分，? 为待预测评分）：</p>
             <table class="matrix-table">
-                <tr><th></th><th>物品a</th><th>物品b</th><th>物品c</th><th>物品d</th><th>物品e</th></tr>
-                <tr><td>用户A</td><td>3.5</td><td>4</td><td>4.5</td><td>2</td><td>3</td></tr>
-                <tr><td>用户B</td><td>4</td><td>3</td><td>2.5</td><td>4.5</td><td>3.5</td></tr>
-                <tr><td>用户C</td><td>2</td><td>4</td><td>3.5</td><td>3</td><td>4.5</td></tr>
-                <tr><td><b>用户D</b></td><td>4.5</td><td>3</td><td class="highlight">?</td><td>4</td><td class="highlight">?</td></tr>
+                <tr>
+                    <th></th>
+                    <th>乡村民宿</th>
+                    <th>非遗手作</th>
+                    <th>蒙阴蟠桃</th>
+                    <th>乡村节庆</th>
+                    <th>乡村研学</th>
+                </tr>
+                <tr>
+                    <td>用户A</td>
+                    <td>4</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>3</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>用户B</td>
+                    <td>3</td>
+                    <td>4</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>用户C</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td><b>用户D</b></td>
+                    <td>4</td>
+                    <td>3</td>
+                    <td class="highlight">?</td>
+                    <td>2</td>
+                    <td class="highlight">?</td>
+                </tr>
             </table>
             
             <div class="question">
-                <p>Step 1: 寻找相似用户。根据用户D在a,b,d上的评分，从A,B,C中选出最相似的2位用户：</p>
+                <p>Step 1: 寻找相似用户。根据用户D在乡村民宿、非遗手作、乡村节庆上的评分，从A、B、C中选出最相似的2位用户：</p>
                 <div class="options">
-                    <label onclick="toggleUser('A', this)"><input type="checkbox" name="sim" value="A"> 用户A</label>
-                    <label onclick="toggleUser('B', this)"><input type="checkbox" name="sim" value="B"> 用户B</label>
-                    <label onclick="toggleUser('C', this)"><input type="checkbox" name="sim" value="C"> 用户C</label>
+                    <label><input type="checkbox" name="sim" value="A" onchange="toggleUser('A', this)"> 用户A</label>
+                    <label><input type="checkbox" name="sim" value="B" onchange="toggleUser('B', this)"> 用户B</label>
+                    <label><input type="checkbox" name="sim" value="C" onchange="toggleUser('C', this)"> 用户C</label>
                 </div>
                 <button class="btn btn-outline" onclick="checkSimilarity()">验证相似度</button>
                 <div class="calc-step" id="calc-sim"></div>
             </div>
 
             <div class="question" id="step2" style="display:none;">
-                <p>Step 2: 预测评分。使用选出的2位相似用户的加权平均，预测D对物品c和e的评分：</p>
+                <p>Step 2: 预测评分与推荐排序。使用选出的2位相似用户的加权平均，预测D对蒙阴蟠桃和乡村研学的评分：</p>
                 <div style="display:flex; gap:10px;">
                     <div style="flex:1;">
-                        <label>预测c的评分：</label>
-                        <input type="number" id="pred-c" placeholder="输入预测值" step="0.01">
+                        <label style="font-size:0.85rem;">预测蒙阴蟠桃评分：</label>
+                        <input type="number" id="pred-c" placeholder="如 2.49" step="0.01">
                     </div>
                     <div style="flex:1;">
-                        <label>预测e的评分：</label>
-                        <input type="number" id="pred-e" placeholder="输入预测值" step="0.01">
+                        <label style="font-size:0.85rem;">预测乡村研学评分：</label>
+                        <input type="number" id="pred-e" placeholder="如 1.49" step="0.01">
                     </div>
                 </div>
-                <button class="btn" onclick="checkPrediction()">提交预测</button>
+                <button class="btn" onclick="checkPrediction()">提交预测并查看推荐结论</button>
                 <div class="calc-step" id="calc-pred"></div>
             </div>
         </div>
@@ -220,18 +255,18 @@
         <div class="card">
             <h2>作业2：思维碰撞</h2>
             <div class="question">
-                <p>1. 现实中的用户兴趣不断变化（如大一关注游戏，大四关注求职）。仅依据“过去和谁相似”，还能准确预测“现在喜欢什么”吗？</p>
+                <p>1. 现实中的用户兴趣并非一成不变。例如，一名大学生可能从大一关注游戏、娱乐，到大三关注编程、实习，再到大四更多关注考研、求职。当用户兴趣不断变化时，仅依据“过去和谁相似”，还能准确预测用户“现在喜欢什么”吗？</p>
                 <div class="options">
-                    <label><input type="radio" name="q3" value="A"> A. 能，兴趣本质不会变</label>
-                    <label><input type="radio" name="q3" value="B"> B. 不能，兴趣随时间漂移</label>
-                    <label><input type="radio" name="q3" value="C"> C. 不一定，取决于变化程度</label>
+                    <label><input type="radio" name="q3" value="A"> A. 能，用户兴趣本质不会变</label>
+                    <label><input type="radio" name="q3" value="B"> B. 不能，存在兴趣漂移，旧相似不代表现在相似</label>
+                    <label><input type="radio" name="q3" value="C"> C. 不一定，取决于兴趣变化程度与时间跨度</label>
                 </div>
                 <div class="feedback" id="fb-q3"></div>
             </div>
             <div class="question">
                 <p>2. 基于用户的协同过滤该如何跟上用户兴趣的变化？请留下你的关键词：</p>
                 <div style="display: flex; gap: 10px;">
-                    <input type="text" id="word-input" placeholder="输入你的关键词...">
+                    <input type="text" id="word-input" placeholder="输入你的关键词（如：时间衰减）...">
                     <button class="btn" style="width: auto; padding: 0 20px;" onclick="addWord()">提交</button>
                 </div>
                 <div class="word-cloud" id="word-cloud"></div>
@@ -291,28 +326,28 @@
         else { fb2.className = 'feedback error'; fb2.innerText = '错误，请再想想。'; fb2.style.display = 'block'; }
     }
 
-    // ================= 模块2：实战演练逻辑（完全重写） =================
+    // ================= 模块2：实战演练逻辑（已更新为新表格数据） =================
     
-    // 数据定义 (对应物品 a, b, d)
+    // 已知评分向量定义（对应：乡村民宿、非遗手作、乡村节庆）
     const userVectors = {
-        'D': [4.5, 3, 4],
-        'A': [3.5, 4, 2],
-        'B': [4, 3, 4.5],
-        'C': [2, 4, 3]
+        'D': [4, 3, 2],
+        'A': [4, 3, 3],
+        'B': [3, 4, 2],
+        'C': [2, 2, 4]
     };
     
-    // 物品 c 和 e 的评分
+    // 待预测物品评分：c 代表蒙阴蟠桃，e 代表乡村研学
     const ratings = {
-        'A': { c: 4.5, e: 3 },
-        'B': { c: 2.5, e: 3.5 },
-        'C': { c: 3.5, e: 4.5 }
+        'A': { c: 2, e: 1 },
+        'B': { c: 3, e: 2 },
+        'C': { c: 4, e: 3 }
     };
 
     let selectedUsers = [];
 
     // 限制最多选2个
-    function toggleUser(user, labelElement) {
-        const checkbox = labelElement.querySelector('input[type="checkbox"]');
+    function toggleUser(user, checkbox) {
+        const labelElement = checkbox.parentElement;
         if (checkbox.checked) {
             if (selectedUsers.length >= 2) {
                 checkbox.checked = false;
@@ -348,16 +383,23 @@
         }
         
         const calcStep = document.getElementById('calc-sim');
-        let resultHTML = '<b>计算过程：</b><br>';
-        let sims = {};
+        const simA = cosineSimilarity(userVectors['D'], userVectors['A']);
+        const simB = cosineSimilarity(userVectors['D'], userVectors['B']);
+        const simC = cosineSimilarity(userVectors['D'], userVectors['C']);
         
-        selectedUsers.forEach(user => {
-            const sim = cosineSimilarity(userVectors['D'], userVectors[user]);
-            sims[user] = sim;
-            resultHTML += `D 与 ${user} 的余弦相似度 ≈ ${sim.toFixed(3)}<br>`;
-        });
+        const sims = { 'A': simA, 'B': simB, 'C': simC };
+        const hasAB = selectedUsers.includes('A') && selectedUsers.includes('B');
+
+        let resultHTML = `<b>全部余弦相似度计算（基于乡村民宿、非遗手作、乡村节庆）：</b><br>`;
+        resultHTML += `D 与 A：31 / (√29×√34) ≈ <b>${simA.toFixed(3)}</b><br>`;
+        resultHTML += `D 与 B：28 / (√29×√29) ≈ <b>${simB.toFixed(3)}</b><br>`;
+        resultHTML += `D 与 C：22 / (√29×√24) ≈ <b>${simC.toFixed(3)}</b><br><br>`;
         
-        resultHTML += `<b>结论：</b>你选择了用户 ${selectedUsers.join(' 和 ')}。`;
+        if (hasAB) {
+            resultHTML += `<span style="color:var(--success-color);font-weight:bold;">✅ 正确！最相似的2位用户是 A 和 B。</span>`;
+        } else {
+            resultHTML += `<span style="color:var(--error-color);font-weight:bold;">⚠️ 你选择了 ${selectedUsers.join(' 和 ')}，但最相似的2位应为 A 和 B，请重新勾选。</span>`;
+        }
         
         calcStep.innerHTML = resultHTML;
         calcStep.classList.add('show');
@@ -374,25 +416,25 @@
         const calcStep = document.getElementById('calc-pred');
         
         if (isNaN(c) || isNaN(e)) {
-            alert("请输入预测的评分！");
+            alert("请输入两个预测的评分！");
             return;
         }
 
-        const u1 = selectedUsers[0];
-        const u2 = selectedUsers[1];
-        const s1 = window.currentSims[u1];
-        const s2 = window.currentSims[u2];
+        const sA = window.currentSims['A'];
+        const sB = window.currentSims['B'];
 
-        // 动态计算正确答案
-        const correctC = (s1 * ratings[u1].c + s2 * ratings[u2].c) / (s1 + s2);
-        const correctE = (s1 * ratings[u1].e + s2 * ratings[u2].e) / (s1 + s2);
+        // 使用最相似的A和B计算标准答案
+        const correctC = (sA * ratings['A'].c + sB * ratings['B'].c) / (sA + sB);
+        const correctE = (sA * ratings['A'].e + sB * ratings['B'].e) / (sA + sB);
 
         const cOK = Math.abs(c - correctC) < 0.05;
         const eOK = Math.abs(e - correctE) < 0.05;
         
-        let resultHTML = `<b>基于你选择的 ${u1} 和 ${u2}，正确计算如下：</b><br>`;
-        resultHTML += `预测 c = (${s1.toFixed(3)} * ${ratings[u1].c} + ${s2.toFixed(3)} * ${ratings[u2].c}) / (${s1.toFixed(3)} + ${s2.toFixed(3)}) ≈ <b>${correctC.toFixed(2)}</b><br>`;
-        resultHTML += `预测 e = (${s1.toFixed(3)} * ${ratings[u1].e} + ${s2.toFixed(3)} * ${ratings[u2].e}) / (${s1.toFixed(3)} + ${s2.toFixed(3)}) ≈ <b>${correctE.toFixed(2)}</b><br>`;
+        let resultHTML = `<b>基于相似用户 A 和 B 的加权平均计算：</b><br>`;
+        resultHTML += `蒙阴蟠桃预测 = (${sA.toFixed(3)}×2 + ${sB.toFixed(3)}×3) / (${sA.toFixed(3)}+${sB.toFixed(3)}) ≈ <b>${correctC.toFixed(2)}</b><br>`;
+        resultHTML += `乡村研学预测 = (${sA.toFixed(3)}×1 + ${sB.toFixed(3)}×2) / (${sA.toFixed(3)}+${sB.toFixed(3)}) ≈ <b>${correctE.toFixed(2)}</b><br>`;
+        resultHTML += `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #ccc;">`;
+        resultHTML += `<b>推荐结论：</b>由于蒙阴蟠桃预测评分（${correctC.toFixed(2)}）高于乡村研学（${correctE.toFixed(2)}），应优先推荐 <b>【蒙阴蟠桃】</b>。</div>`;
 
         if (cOK && eOK) {
             alert('预测正确！完美掌握加权预测公式！');
@@ -419,10 +461,10 @@
         cloud.appendChild(tag);
         input.value = '';
         
-        const mockWords = ['时间衰减', '实时更新', '引入新行为', '混合推荐', '上下文感知', '概念漂移'];
-        if (cloud.children.length < 3) {
+        const mockWords = ['时间衰减因子', '实时更新模型', '近期行为加权', '滑动时间窗口', '混合推荐', '动态兴趣捕捉'];
+        if (cloud.children.length < 4) {
             mockWords.forEach(w => {
-                if (Math.random() > 0.5 && !Array.from(cloud.children).some(c => c.innerText === w)) {
+                if (Math.random() > 0.4 && !Array.from(cloud.children).some(c => c.innerText === w)) {
                     const t = document.createElement('span');
                     t.className = 'word-tag';
                     t.style.background = '#6c757d';
@@ -438,9 +480,9 @@
         radio.addEventListener('change', function() {
             const fb = document.getElementById('fb-q3');
             fb.className = 'feedback success';
-            if (this.value === 'A') fb.innerText = '选A的同学认为兴趣有稳定性。';
-            else if (this.value === 'B') fb.innerText = '选B的同学指出了“概念漂移”现象。';
-            else fb.innerText = '选C的同学最严谨！确实取决于变化幅度与时间衰减因子。';
+            if (this.value === 'A') fb.innerText = '选A忽略了人生阶段变化带来的兴趣漂移。';
+            else if (this.value === 'B') fb.innerText = '选B指出了“概念漂移/兴趣漂移”现象，过去的相似用户现在可能已不相似。';
+            else fb.innerText = '选C非常严谨！需要结合时间衰减与变化幅度动态调整。';
             fb.style.display = 'block';
         });
     });
